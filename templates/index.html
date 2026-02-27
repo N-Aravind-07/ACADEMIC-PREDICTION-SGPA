@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Academic Performance Prediction System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h2>Progression</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="home">Home</li>
+                <li data-target="dashboard">Dashboard</li>
+                <li data-target="insights">Insights</li>
+                <li data-target="dataset">Dataset</li>
+                <li data-target="algorithm">Algorithm</li>
+                <li data-target="comparison">Model Comparison</li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <!-- Header -->
+            <header>
+                <div class="header-title">Academic Performance Prediction System</div>
+            </header>
+
+            <!-- Sections -->
+            <!-- HOME -->
+            <section id="home" class="tab-pane active fade-in">
+                <div class="hero">
+                    <h1 class="glow-text">Academic Progression using Screen Time</h1>
+                    <p>Leverage Multiple Linear Regression to analyze your academic behavior, digital activities, and
+                        lifestyle to forecast your Semester Grade Point Average (SGPA).</p>
+                    <button class="btn-primary start-btn"
+                        onclick="document.querySelector('[data-target=dashboard]').click()">Get Started</button>
+                </div>
+            </section>
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="tab-pane fade-in">
+                <h2>Predict Your SGPA</h2>
+                <div class="dashboard-grid">
+                    <div class="input-panel glass-card">
+                        <form id="prediction-form">
+                            <div class="form-group">
+                                <label for="screen_time">Daily Screen Time (hours)</label>
+                                <input type="number" id="screen_time" step="0.1" min="0" max="24" required
+                                    placeholder="E.g. 5">
+                            </div>
+                            <div class="form-group">
+                                <label for="study_hours">Study Hours per Day</label>
+                                <input type="number" id="study_hours" step="0.1" min="0" max="24" required
+                                    placeholder="E.g. 4">
+                            </div>
+                            <div class="form-group">
+                                <label for="sleep_hours">Sleep Hours</label>
+                                <input type="number" id="sleep_hours" step="0.1" min="0" max="24" required
+                                    placeholder="E.g. 7.5">
+                            </div>
+                            <div class="form-group">
+                                <label for="social_media">Social Media Usage (hours)</label>
+                                <input type="number" id="social_media" step="0.1" min="0" max="24" required
+                                    placeholder="E.g. 2">
+                            </div>
+                            <div class="form-group">
+                                <label for="gaming">Gaming Hours</label>
+                                <input type="number" id="gaming" step="0.1" min="0" max="24" required
+                                    placeholder="E.g. 1">
+                            </div>
+                            <div class="form-group">
+                                <label for="attendance">Attendance Percentage (%)</label>
+                                <input type="number" id="attendance" step="1" min="0" max="100" required
+                                    placeholder="E.g. 85">
+                            </div>
+                            <button type="submit" class="btn-primary w-full">Predict SGPA</button>
+                        </form>
+                    </div>
+
+                    <div class="output-panel glass-card">
+                        <h3>Prediction Results</h3>
+                        <div class="result-circle">
+                            <svg class="progress-ring" width="160" height="160">
+                                <circle class="progress-ring__circle" stroke="#00ffcc" stroke-width="8"
+                                    fill="transparent" r="70" cx="80" cy="80" />
+                            </svg>
+                            <div class="result-value" id="sgpa-value">--</div>
+                        </div>
+                        <div class="result-category" id="sgpa-category">Awaiting Input...</div>
+                        <p class="recommendation" id="sgpa-recommendation"></p>
+
+                        <div class="goal-prediction" id="goal-prediction">
+                            <!-- Populated dynamically -->
+                        </div>
+
+                        <hr>
+                        <h4>What-If Analysis</h4>
+                        <p>Adjust Screen Time instantly to see changes:</p>
+                        <input type="range" id="what-if-slider" min="0" max="15" step="0.5" value="5">
+                        <p>Screen Time: <span id="what-if-val">5</span> hrs -> Projected SGPA: <span
+                                id="what-if-sgpa">--</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INSIGHTS -->
+            <section id="insights" class="tab-pane fade-in">
+                <h2>Prediction History & Insights</h2>
+                <div class="glass-card table-container">
+                    <table class="data-table" id="history-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Screen Time</th>
+                                <th>Study Hrs</th>
+                                <th>Attendance</th>
+                                <th>Predicted SGPA</th>
+                                <th>Category</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Fetched dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- DATASET -->
+            <section id="dataset" class="tab-pane fade-in">
+                <h2>Training Dataset</h2>
+                <div class="upload-section glass-card">
+                    <h4>Upload New Dataset (CSV)</h4>
+                    <form id="upload-form">
+                        <input type="file" id="csv-file" accept=".csv" required>
+                        <button type="submit" class="btn-secondary">Upload & Retrain</button>
+                    </form>
+                    <p id="upload-status"></p>
+                </div>
+
+                <div class="glass-card table-container">
+                    <table class="data-table" id="dataset-table">
+                        <thead>
+                            <tr>
+                                <th>Screen Time</th>
+                                <th>Study Hrs</th>
+                                <th>Sleep Hrs</th>
+                                <th>Social Media</th>
+                                <th>Gaming</th>
+                                <th>Attendance</th>
+                                <th>SGPA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Fetched dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ALGORITHM -->
+            <section id="algorithm" class="tab-pane fade-in">
+                <h2>ML Algorithm Details</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card glass-card">
+                        <h4>R² Score</h4>
+                        <div class="metric-value text-gradient" id="r2-score">--</div>
+                    </div>
+                    <div class="metric-card glass-card">
+                        <h4>Mean Squared Error</h4>
+                        <div class="metric-value text-gradient" id="mse-score">--</div>
+                    </div>
+                    <div class="metric-card glass-card">
+                        <h4>Model Accuracy</h4>
+                        <div class="metric-value text-gradient" id="acc-score">--</div>
+                    </div>
+                </div>
+
+                <div class="charts-container">
+                    <div class="chart-wrapper glass-card">
+                        <h3>Feature Importance</h3>
+                        <canvas id="featureChart"></canvas>
+                    </div>
+                    <div class="chart-wrapper glass-card">
+                        <h3>Trend Analysis (Synthetic)</h3>
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODEL COMPARISON -->
+            <section id="comparison" class="tab-pane fade-in">
+                <h2>Model Comparison</h2>
+                <div class="glass-card chart-wrapper large">
+                    <h3>Algorithm Accuracy Comparison</h3>
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <script src="/static/js/script.js"></script>
+</body>
+
+</html>
